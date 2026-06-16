@@ -1,0 +1,17 @@
+{
+  "name": "Chit Chat Workspace",
+  "short_name": "Chit Chat",
+  "description": "Secure and seamless communication platform.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#4079ff",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

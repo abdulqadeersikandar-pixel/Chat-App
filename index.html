@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chit Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4079ff">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1041/1041916.png"> 
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+    <div id="app-loader" class="app-loader">
+        <div class="landing-pulse-logo" style="margin-bottom: 15px;"><i class="fas fa-comments"></i></div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-circle-notch fa-spin"></i> Loading Chit Chat...
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="auth-section" class="auth-master-wrapper hidden">
+        <div class="auth-split-container">
+            <div class="auth-left-hero">
+                <div class="hero-graphic-overlay">
+                    <div class="glow-circle circle-1"></div>
+                    <div class="glow-circle circle-2"></div>
+                    <div class="glow-circle circle-3"></div>
+                    <div class="floating-chat-icon"><i class="fas fa-comments"></i></div>
+                </div>
+                <div class="hero-text-content">
+                    <h1 class="hero-title">CHIT CHAT.</h1>
+                    <p class="hero-subtitle">Experience seamless, secure communication built for friends, family, and modern teams.</p>
+                </div>
+            </div>
+
+            <div class="auth-right-panel">
+                <div class="premium-auth-card">
+                    <div class="auth-card-header">
+                        <div class="brand-badge-icon"><i class="fas fa-comment-dots"></i></div>
+                        <h2 id="auth-title">Welcome Back</h2>
+                        <p class="auth-card-desc">Enter your details to access your account.</p>
+                    </div>
+
+                    <div id="login-form-container" class="auth-form-wrapper">
+                        <div class="modern-input-group">
+                            <span class="input-field-icon"><i class="fas fa-envelope"></i></span>
+                            <input type="email" id="login-email" placeholder="Enter Email" required>
+                        </div>
+                        <div class="modern-input-group">
+                            <span class="input-field-icon"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="login-password" placeholder="Enter Password" required>
+                        </div>
+                        <div style="text-align: right; margin-top: -5px; margin-bottom: 5px;">
+                            <span id="forgot-pass-link" class="accent-link" style="font-size: 0.85rem;">Forgot Password?</span>
+                        </div>
+                        <button id="login-btn" class="premium-action-btn">Log In</button>
+                        <p class="auth-toggle-text">Don't have an account? <span id="show-signup" class="accent-link">Sign up</span></p>
+                    </div>
+
+                    <div id="signup-form-container" class="auth-form-wrapper hidden">
+                        <div class="modern-input-group">
+                            <span class="input-field-icon"><i class="fas fa-user"></i></span>
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="modern-input-group">
+                            <span class="input-field-icon"><i class="fas fa-envelope"></i></span>
+                            <input type="email" id="signup-email" placeholder="Enter Email" required>
+                        </div>
+                        <div class="modern-input-group">
+                            <span class="input-field-icon"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="signup-password" placeholder="Enter Password" required>
+                        </div>
+                        <button id="signup-btn" class="premium-action-btn">Sign Up & Verify</button>
+                        <p class="auth-toggle-text">Already have an account? <span id="show-login" class="accent-link">Log in</span></p>
+                    </div>
+
+                    <div class="auth-divider"><span>OR</span></div>
+                    <button id="google-login-btn" class="google-oauth-btn"><i class="fab fa-google"></i> Continue with Google</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container" class="premium-app-layout hidden">
+        
+        <div class="wa-sidebar">
+            <div class="wa-header">
+                <div class="wa-avatar" id="top-left-avatar-btn" title="Profile"><i class="fas fa-user"></i></div>
+                <div class="wa-header-right">
+                    <i class="fas fa-users icon-btn" id="open-group-modal-btn" title="Create New Group"></i>
+                    <i class="fas fa-moon icon-btn" id="theme-toggle-btn" title="Toggle Theme"></i>
+                </div>
+            </div>
+            
+            <div class="wa-search">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search...">
+                </div>
+            </div>
+
+            <div class="sidebar-tabs">
+                <div id="tab-chats" class="sidebar-tab active">Chats</div>
+                <div id="tab-calls" class="sidebar-tab">Calls</div>
+            </div>
+
+            <div class="wa-users-list" id="users-list"></div>
+            <div class="wa-users-list hidden" id="calls-list"></div>
+        </div>
+
+        <div id="chat-section" class="wa-chat-area hidden">
+            <div class="wa-header">
+                <div class="wa-header-left" id="chat-header-info" style="cursor: pointer; padding: 5px; border-radius: 8px;">
+                    <i class="fas fa-chevron-left icon-btn" id="close-chat-btn" style="display: inline-block; margin-right: 10px;"></i>
+                    <div class="wa-avatar" id="chat-header-avatar">A</div>
+                    <div class="wa-group-info">
+                        <h3 id="current-chat-name">Name</h3>
+                        <p id="current-chat-status" style="height: 15px;"></p>
+                    </div>
+                </div>
+                
+                <div class="wa-header-right">
+                    <i class="fas fa-search icon-btn" id="open-chat-search-btn" title="Search Messages"></i>
+                    <i class="fas fa-phone icon-btn" id="voice-call-btn" title="Voice Call"></i>
+                    <i class="fas fa-video icon-btn" id="video-call-btn" title="Video Call"></i>
+                    <i class="fas fa-ellipsis-v icon-btn" id="chat-menu-btn"></i>
+                    
+                    <div id="chat-dropdown" class="hidden premium-context-menu">
+                        <div id="mark-bf-btn" class="context-item">Mark as Best Friend</div>
+                        <div id="block-user-btn" class="context-item">Block User</div>
+                        <div id="clear-chat-btn" class="context-item dangerous-action">Clear Chat</div>
+                    </div>
+                </div>
+
+                <div id="chat-search-bar" class="hidden search-overlay-bar">
+                    <i class="fas fa-arrow-left icon-btn" id="close-chat-search-btn"></i>
+                    <div class="search-box overlay-search-box">
+                        <input type="text" id="chat-search-input" placeholder="Search messages...">
+                    </div>
+                </div>
+            </div>
+
+            <div id="messages-container" class="wa-chat-bg"></div>
+
+            <div id="emoji-picker-container" class="hidden floating-emoji-box">
+                <emoji-picker></emoji-picker>
+            </div>
+            <input type="file" id="image-input" accept="*/*" class="hidden">
+            
+            <form id="chat-form" class="wa-footer">
+                <i class="far fa-smile icon-btn" id="emoji-btn"></i>
+                <i class="fas fa-paperclip icon-btn" id="plus-btn"></i>
+                <i class="fas fa-camera icon-btn" id="live-camera-btn"></i>
+                <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" class="wa-send-btn"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+        <div id="default-screen" class="wa-default-screen">
+            <div class="landing-hero-center">
+                <div class="landing-pulse-logo"><i class="fas fa-comments"></i></div>
+                <h2>Chit Chat Web</h2>
+                <p>Select a chat or start a new group to begin messaging.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="forgot-pass-modal" class="modal-blur-overlay hidden" style="z-index: 5000;">
+        <div class="premium-modal-box">
+            <h3>Reset Password</h3>
+            <p class="modal-notice-text">Enter your email address and we'll send you a link to reset your password.</p>
+            <div class="modern-input-group" style="margin-bottom: 15px;">
+                <span class="input-field-icon"><i class="fas fa-envelope"></i></span>
+                <input type="email" id="reset-email-input" placeholder="Enter Email">
+            </div>
+            <button id="send-reset-btn" class="premium-action-btn">Send Reset Link</button>
+            <button id="cancel-reset-btn" class="premium-modal-btn action-cancel" style="margin-top: 10px;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal-blur-overlay hidden">
+        <div class="premium-modal-box">
+            <h3>My Profile</h3>
+            <div id="my-profile-pic-preview" class="modal-avatar-preview"><i class="fas fa-user"></i></div>
+            <input type="file" id="profile-dp-input" accept="image/*" class="hidden">
+            <button id="change-dp-btn" class="premium-modal-btn action-teal"><i class="fas fa-camera"></i> Change Picture</button>
+            <p id="dp-upload-status" class="status-upload-log"></p>
+            <button id="modal-logout-btn" class="premium-modal-btn action-red"><i class="fas fa-sign-out-alt"></i> Log Out</button>
+            <button id="close-profile-btn" class="premium-modal-btn action-cancel">Close</button>
+        </div>
+    </div>
+
+    <div id="otp-modal" class="modal-blur-overlay hidden" style="z-index: 4500;">
+        <div class="premium-modal-box">
+            <h3>Enter OTP</h3>
+            <p class="modal-notice-text">We sent a 6-digit code to your email.</p>
+            <input type="text" id="otp-input" placeholder="000000" style="text-align:center; font-size: 24px; letter-spacing: 5px; font-weight: bold;">
+            <button id="verify-otp-btn" class="premium-modal-btn">Verify Account</button>
+            <button id="cancel-otp-btn" class="premium-modal-btn action-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <div id="create-group-modal" class="modal-blur-overlay hidden">
+        <div class="premium-modal-box flex-modal-layout">
+            <h3>Create New Group</h3>
+            <input type="text" id="group-name-input" placeholder="Group Name">
+            <p class="participant-label">Select Participants:</p>
+            <div id="group-users-list" class="modal-scrolling-checkbox-list"></div>
+            <button id="save-group-btn" class="premium-modal-btn">Create Group</button>
+            <button id="cancel-group-btn" class="premium-modal-btn action-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <div id="group-info-modal" class="modal-blur-overlay hidden" style="z-index: 4000;">
+        <div class="premium-modal-box flex-modal-layout">
+            <h3 id="info-group-name">Group Info</h3>
+            <p class="participant-label">Members:</p>
+            <div id="group-members-list" class="modal-scrolling-checkbox-list" style="text-align: left;"></div>
+            
+            <div id="add-member-section" class="hidden" style="margin-top: 10px;">
+                <select id="add-member-select" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; background:var(--bg-main); color:var(--text-main); border:1px solid var(--border);"></select>
+                <button id="add-member-btn" class="premium-action-btn" style="padding:10px;">Add Member</button>
+            </div>
+            <button id="leave-group-btn" class="premium-modal-btn action-red" style="margin-top: 15px;"><i class="fas fa-sign-out-alt"></i> Leave Group</button>
+            <button id="close-group-info-btn" class="premium-modal-btn action-cancel">Close</button>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="modal-blur-overlay hidden">
+        <div class="premium-modal-box">
+            <h3>Delete Message?</h3>
+            <p class="modal-notice-text" style="margin-bottom:15px;">Are you sure you want to delete this?</p>
+            <button id="del-for-me-btn" class="premium-modal-btn action-slate">Delete for Me</button>
+            <button id="del-for-everyone-btn" class="premium-modal-btn action-red">Delete for Everyone</button>
+            <button id="del-cancel-btn" class="premium-modal-btn action-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <div id="call-screen" class="call-overlay hidden"></div>
+    
+    <div id="camera-modal" class="modal-blur-overlay hidden" style="z-index: 4000; flex-direction: column;">
+        <video id="live-video-feed" autoplay playsinline class="hardware-video-frame"></video>
+        <img id="media-preview-img" class="hardware-video-frame hidden" style="object-fit: contain; background:#000;">
+        <video id="media-preview-video" controls playsinline class="hardware-video-frame hidden"></video>
+
+        <div class="hardware-controls-row" id="camera-capture-controls">
+            <button id="snap-photo-btn" class="shutter-btn photo-mode"><i class="fas fa-camera"></i> Photo</button>
+            <button id="record-video-btn" class="shutter-btn video-mode"><i class="fas fa-video"></i> Record</button>
+            <button id="close-camera-btn" class="shutter-btn close-mode"><i class="fas fa-times"></i> Close</button>
+        </div>
+
+        <div class="hardware-controls-row hidden" id="camera-confirm-controls">
+            <button id="confirm-media-btn" class="shutter-btn photo-mode"><i class="fas fa-paper-plane"></i> Send Media</button>
+            <button id="retake-media-btn" class="shutter-btn close-mode"><i class="fas fa-redo"></i> Retake</button>
+        </div>
+        <p id="camera-status" class="hardware-upload-feedback-string"></p>
+    </div>
+
+    <script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1/index.js"></script>
+    <script type="module" src="app.js"></script>
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log('PWA Ready'))
+            .catch(err => console.log('SW Failed', err));
+        }
+    </script>
+</body>
+</html>
